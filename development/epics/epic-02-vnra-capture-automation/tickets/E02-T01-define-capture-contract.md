@@ -19,7 +19,8 @@ Review the mapping against the prior pilot and check canonicalisation with repre
 ## Notes
 
 Use the [contract](../epic-02.contract.yaml) and the [findings synthesis](../findings/SYNTHESIS.md).
+The [draft field mapping](../findings/03-pilot-field-comparison.md) records the shared fields, source identity and replay cases for review.
 
 ## Result
 
-Pending. Ticket verification not run.
+Draft field mapping recorded. The three Claude export cases were checked. Qualified VNRA mapping, canonicalisation and ticket acceptance are pending the Epic 01 handoff.

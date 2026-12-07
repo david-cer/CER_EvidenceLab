@@ -8,6 +8,7 @@
 | [04 · Source field bindings](04-source-field-bindings.md) | Source inspection | Require a passing available candidate report for each suite and a separate exact Foundry version read. |
 | [05 · Test dispatch preflight](05-test-dispatch-preflight.md) | Active workflow confirmed | The owner confirms synthetic runtime inputs for Dev and Test and verifies the candidate definition digest before dispatch. |
 | [06 · Dev candidate provenance](06-dev-candidate-provenance.md) | Dev artifact verified | A commit and ACR digest are available for preflight. The live Foundry binding and synthetic runtime inputs still need confirmation. |
+| [07 · Live Claude evaluation and Forgejo round trip](07-claude-docker-forgejo-round-trip.md) | Verified by the capture team | Live synthetic evaluation and Docker deployment evidence survived the Forgejo round trip. The second reviewer handoff is ready. |
 
 ## Resolution order
 
