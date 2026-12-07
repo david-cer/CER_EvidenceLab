@@ -1,0 +1,42 @@
+contract_id: epic-07-copilot-peo-forgejo
+version: 0.1.0
+epic: CER-EPIC-07
+name: "PoC B · Copilot turn evidence in Forgejo"
+scope: "Record one PEO per supported completed turn from a custom Copilot Studio agent across two chat threads. Publish in private Forgejo and serve a basic read-only timeline under Entra access control in a test tenant."
+goals:
+  - "Four supported turns across two fresh threads produce four distinct committed PEOs, visible to their Entra owner and the approved reviewer group."
+  - "A signed-in user outside the audience cannot read the timeline or a direct record link. A reviewer verifies the export and traces displayed replies to the captured PEOs."
+governed_by:
+  - "../../../spec/Copilot.md"
+  - "../../../spec/evidence-0.md"
+  - "../../../spec/store-0.md"
+  - "findings/01-source-spec-review.md"
+  - "findings/02-microsoft-integration.md"
+entry_requirements:
+  - "Fixture mapping uses the EvidenceLab CLI and the proven Forgejo round trip. E07-T01 records the approved test tenant, channel, synthetic inputs, HTTPS route and verified source identity before live wiring."
+rules:
+  - RULE-07-01: "Each supported turn records its actual capture source, stable thread and turn identifiers, validated user and configured agent references, approved prompt and returned reply, capture or source time, and relevant versions and source references. Preserve provenance for the backend reply and compare it to the demo display."
+  - RULE-07-02: "Seal one evidence/0 assertion with a versioned EvidenceLab turn schema per distinct source turn. Use an idempotency key over source, agent, authorised user reference, thread and stable turn ID. A repeat returns the existing receipt. Conflicting input under the same key produces a finding and preserves the original."
+  - RULE-07-03: "Commit exact PEO bytes to the dedicated private Forgejo repository. Confirm the remote commit contains the object before returning its log link. An interrupted or refused write reports its state and can be retried without a duplicate. A fresh clone verifies against a separately recorded signed checkpoint and public key."
+  - RULE-07-04: "Validate Entra tenant, issuer, audience, signature, expiry and the required scope or app role. Derive ownership from the validated principal. Recheck ownership or the assigned reviewer role on each list and detail request before reading or returning records. Keep Forgejo access at the backend or with authorised custodians."
+  - RULE-07-05: "Use approved synthetic material and the permitted projection. Put approved display text or controlled references in the PEO, render text safely, and keep credentials and raw token claims outside the export. The UI exposes a plain timeline, record detail and a clear write or availability status."
+capture_contract:
+  source: "An authenticated Copilot action carrying the supported turn's stable ID, thread ID and approved input. Distinguish live and fixture sources. E07-T01 confirms the actual connector fields and identity binding."
+  peo: "An evidence/0 assertion sealed with the existing CLI or core. Pin schema reference and hash, captured bytes or canonical content hashes, source channel, identified turn and actor provenance. Use EvidenceLab's PoC profile and record that profile in the handoff."
+  identity: "Derive the subject's protected owner mapping from validated Entra tid and oid. Bind agent and writer identities to deployment configuration. Store a scoped pseudonymous owner reference in the export."
+  receipt: "Return the saved reply, PEO ID, remote commit and authorised detail URL after confirmation. Persist or recover the exact saved result for an identical retry."
+open_items:
+  - owner: "Copilot Studio maker and tenant administrator"
+    decision: "Confirm channel, licence, allowed connector and HTTPS service access, per-user authentication, stable IDs and prompt/reply binding."
+    ticket: E07-T01
+  - owner: "EvidenceLab and Forgejo custodians"
+    decision: "Confirm demo repository, write and read access, credential custody, retention, checkpoint handoff and expected write latency."
+    ticket: E07-T03
+  - owner: "Entra application owner and test-data owner"
+    decision: "Agree the cohort, owner and reviewer assignments, the synthetic pack and the permitted projection."
+    ticket: E07-T04
+handoff: "Provide the channel and endpoint configuration references, pinned schema and source revisions, four PEO IDs and commits, export and checkpoint, role and failure checks, observed latency and reviewer result."
+implementation_status:
+  scope: draft
+  live_route: unverified
+  ticket_acceptance: not run

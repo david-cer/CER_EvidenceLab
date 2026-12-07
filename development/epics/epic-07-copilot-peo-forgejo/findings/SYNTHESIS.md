@@ -1,0 +1,8 @@
+# Findings synthesis
+
+| Finding | Status | Next check |
+|---|---|---|
+| [01 · Pneuma and EvidenceLab record envelope](01-source-spec-review.md) | Pinned source review | Seal the first synthetic turn using the EvidenceLab profile and verify provenance with the existing verifier. [E07-T02](../tickets/E07-T02-seal-turn-peos.md) |
+| [02 · Microsoft integration route](02-microsoft-integration.md) | Documented capabilities checked | Exercise a custom Copilot action in the approved channel and prove stable turn IDs, delegated identity and saved-reply rendering. [E07-T01](../tickets/E07-T01-qualify-copilot-source.md) |
+
+The observed [Claude Forgejo round trip](../../epic-01-daintree-agent-lifecycle/findings/07-claude-docker-forgejo-round-trip.md) supplies the verification baseline. The [draft capture mapping](../../epic-02-vnra-capture-automation/findings/03-pilot-field-comparison.md) supplies replay and provenance cases. The Epic 07 contract records the PoC's own acceptance checks.

@@ -1,0 +1,127 @@
+; CER-EPIC-07
+; Record each claim review, the contract check and the independent review after evidence exists.
+; Stretch selection facts are optional and do not enter the base closure rule.
+
+(meta plan
+  (id "CER-EPIC-07")
+  (title "PoC B Copilot turn evidence in Forgejo")
+  (version "0.1.0")
+  (status "draft")
+  (spec "development/epics/epic-07-copilot-peo-forgejo/epic-07.contract.yaml"))
+
+
+(given task-qualify-copilot-source)
+(meta task-qualify-copilot-source
+  (description "E07-T01 Qualify the Copilot capture route")
+  (acceptance "The approved channel supplies a stable turn ID and trusted user binding and renders the action's saved reply."))
+(normally r-ready-qualify-copilot-source
+  (and task-qualify-copilot-source)
+  ready-qualify-copilot-source)
+(normally r-assign-qualify-copilot-source
+  (and ready-qualify-copilot-source)
+  assign-to-qualify-copilot-source-reviewer)
+
+(given task-seal-turn-peos)
+(meta task-seal-turn-peos
+  (description "E07-T02 Seal one PEO per supported turn")
+  (acceptance "Synthetic turns seal under a versioned profile and exercise distinct, repeat and conflicting events."))
+(normally r-ready-seal-turn-peos
+  (and task-seal-turn-peos)
+  ready-seal-turn-peos)
+(normally r-assign-seal-turn-peos
+  (and ready-seal-turn-peos)
+  assign-to-seal-turn-peos-engineer)
+
+(given task-write-turns-to-forgejo)
+(meta task-write-turns-to-forgejo
+  (description "E07-T03 Record Copilot turns in Forgejo")
+  (acceptance "The qualified action returns a verified Forgejo receipt, with replay and an explicit write-failure state."))
+(normally r-ready-write-turns-to-forgejo
+  (and task-write-turns-to-forgejo completed-qualify-copilot-source completed-seal-turn-peos)
+  ready-write-turns-to-forgejo)
+(normally r-assign-write-turns-to-forgejo
+  (and ready-write-turns-to-forgejo)
+  assign-to-write-turns-to-forgejo-engineer)
+
+(given task-build-entra-reader)
+(meta task-build-entra-reader
+  (description "E07-T04 Build the Entra timeline")
+  (acceptance "An owner and group reviewer can read captured turns and another signed-in user is denied."))
+(normally r-ready-build-entra-reader
+  (and task-build-entra-reader completed-write-turns-to-forgejo)
+  ready-build-entra-reader)
+(normally r-assign-build-entra-reader
+  (and ready-build-entra-reader)
+  assign-to-build-entra-reader-engineer)
+
+(given task-finalise)
+(meta task-finalise
+  (description "E07-T99 Run and verify the PoC B demo")
+  (acceptance "An independent reviewer traces four turns across two threads from the read view and the verified Forgejo clone."))
+(normally r-ready-finalise
+  (and task-finalise completed-build-entra-reader)
+  ready-finalise)
+(normally r-assign-finalise
+  (and ready-finalise)
+  assign-to-finalise-reviewer)
+
+(given task-add-log-filters)
+(meta task-add-log-filters
+  (description "E07-T05 Add log filters")
+  (acceptance "Filters return the expected subset of authorised records."))
+(normally r-ready-add-log-filters
+  (and task-add-log-filters completed-finalise stretch-filters-selected)
+  ready-add-log-filters)
+(normally r-assign-add-log-filters
+  (and ready-add-log-filters)
+  assign-to-add-log-filters-engineer)
+
+(given task-add-claude-source)
+(meta task-add-claude-source
+  (description "E07-T06 Record a live Claude turn")
+  (acceptance "A verified Claude chat PEO uses the same profile and Entra access checks."))
+(normally r-ready-add-claude-source
+  (and task-add-claude-source completed-finalise stretch-claude-selected)
+  ready-add-claude-source)
+(normally r-assign-add-claude-source
+  (and ready-add-claude-source)
+  assign-to-add-claude-source-engineer)
+
+(given task-verify-did-bindings)
+(meta task-verify-did-bindings
+  (description "E07-T07 Trial human and agent DID bindings")
+  (acceptance "Verified subject bindings and scoped grants pass positive and negative access checks."))
+(normally r-ready-verify-did-bindings
+  (and task-verify-did-bindings completed-finalise stretch-did-selected)
+  ready-verify-did-bindings)
+(normally r-assign-verify-did-bindings
+  (and ready-verify-did-bindings)
+  assign-to-verify-did-bindings-reviewer)
+
+(normally r-closure
+  (and completed-qualify-copilot-source completed-seal-turn-peos completed-write-turns-to-forgejo completed-build-entra-reader completed-finalise contract-rules-hold review-evidence-recorded claim-07-01-cleared claim-07-02-cleared)
+  epic-07-closure-ready)
+
+(normally r-claim-07-01-reviewed
+  (and claim-07-01-reviewed)
+  claim-07-01-cleared)
+(normally d-capture-unproven
+  (and capture-unproven)
+  (not claim-07-01-cleared))
+(normally r-claim-07-01-remediated
+  (and claim-07-01-reviewed claim-07-01-remediation-verified)
+  claim-07-01-cleared)
+(prefer d-capture-unproven r-claim-07-01-reviewed)
+(prefer r-claim-07-01-remediated d-capture-unproven)
+
+(normally r-claim-07-02-reviewed
+  (and claim-07-02-reviewed)
+  claim-07-02-cleared)
+(normally d-read-boundary-unproven
+  (and read-boundary-unproven)
+  (not claim-07-02-cleared))
+(normally r-claim-07-02-remediated
+  (and claim-07-02-reviewed claim-07-02-remediation-verified)
+  claim-07-02-cleared)
+(prefer d-read-boundary-unproven r-claim-07-02-reviewed)
+(prefer r-claim-07-02-remediated d-read-boundary-unproven)
