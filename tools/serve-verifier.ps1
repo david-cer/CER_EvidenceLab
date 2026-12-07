@@ -1,12 +1,20 @@
 param(
     [ValidateRange(1, 65535)]
-    [int]$Port = 8000
+    [int]$Port = 8000,
+    [switch]$WithForgejo,
+    [ValidateRange(1, 65535)]
+    [int]$ForgejoPort = 3000
 )
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
 Push-Location -LiteralPath $repoRoot
 try {
+    if ($WithForgejo) {
+        if ($Port -eq $ForgejoPort) { throw 'Choose different ports for the verifier and Forgejo.' }
+        & (Join-Path $PSScriptRoot 'forgejo/start.ps1') -Port $ForgejoPort
+    }
+
     cargo build -p evidence-wasm --target wasm32-unknown-unknown --release --locked
     if ($LASTEXITCODE -ne 0) { throw 'WebAssembly build failed.' }
 

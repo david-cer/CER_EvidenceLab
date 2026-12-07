@@ -4,13 +4,26 @@ Start a Forgejo instance on your workstation to try publishing and retrieving a 
 
 ## Start Forgejo
 
+To launch Forgejo and the browser verifier together, run `make demo` from the
+EvidenceLab checkout root. In Windows PowerShell, use
+`.\tools\serve-verifier.ps1 -WithForgejo`. Start Docker Desktop first. The
+verifier stays in the foreground. Press Ctrl+C to stop it. Forgejo keeps
+running in Docker. [Open the verifier](http://127.0.0.1:8000/tools/verify-page/)
+
+To choose other ports, run `make demo PORT=8001 FORGEJO_PORT=3001` or pass
+`-Port 8001 -ForgejoPort 3001` to the PowerShell command.
+
 From the EvidenceLab checkout root:
 
 ```sh
 docker compose -f tools/forgejo/compose.yaml up -d
 ```
 
-`make forgejo` runs the same command. Compose starts Forgejo 17.0.2 on localhost and keeps its repositories and SQLite database in a named Docker volume.
+`make forgejo` starts Forgejo alone. On Windows and WSL the launcher also
+reuses a healthy instance on the requested port or restarts the original
+`vnra-evidence-forgejo` pilot container if it is bound to that port. A new
+Compose instance runs Forgejo 17.0.2 and keeps its repositories and SQLite
+database in a named Docker volume.
 
 1. Open the installer. Keep **SQLite3**, expand **Administrator Account Settings**, and create your own admin account before choosing **Install Forgejo**. Self-registration is disabled for this setup. [Forgejo installer](http://localhost:3000/)
 2. Sign in and create a private repository called `evidence-demo`. Leave it empty for your first push.
@@ -37,6 +50,21 @@ Use that port in the browser and in the clone URL. Keep the same setting when re
    ```
 
 4. Clone the repository again into a new folder. Verify its `export` folder and compare the checkpoint ID with the value you recorded before the push.
+
+### Publish the staged Claude demo with a PAT
+
+In Forgejo, create a personal access token with `write:repository` scope
+under **Settings → Applications**. Supply the account name and token as
+`EVIDENCELAB_FORGEJO_USER` and `EVIDENCELAB_FORGEJO_PAT`. The script reads
+the current PowerShell environment or the saved Windows user variables.
+
+```powershell
+.\tools\forgejo\publish-demo.ps1 -StagedRepository <staged-clone> -ReviewDirectory <new-review-folder>
+```
+
+The script pushes the staged `codex/claude-evidence-demo` branch to its local
+Forgejo origin, then makes a fresh review clone. Choose that clone's
+`claude-pilot/export` folder in the browser verifier.
 
 ## Stop Forgejo
 
