@@ -5,7 +5,7 @@
 (meta plan
   (id "CER-EPIC-07")
   (title "PoC B Copilot turn evidence in Forgejo")
-  (version "0.1.0")
+  (version "0.2.0")
   (status "draft")
   (spec "development/epics/epic-07-copilot-peo-forgejo/epic-07.contract.yaml"))
 
@@ -13,7 +13,7 @@
 (given task-qualify-copilot-source)
 (meta task-qualify-copilot-source
   (description "E07-T01 Qualify the Copilot capture route")
-  (acceptance "The approved channel supplies a stable turn ID and trusted user binding and renders the action's saved reply."))
+  (acceptance "The approved channel supplies a stable turn ID and trusted user binding, renders the action's saved reply and records audit correlation and source label prerequisites."))
 (normally r-ready-qualify-copilot-source
   (and task-qualify-copilot-source)
   ready-qualify-copilot-source)
@@ -23,7 +23,7 @@
 
 (given task-seal-turn-peos)
 (meta task-seal-turn-peos
-  (description "E07-T02 Seal one PEO per supported turn")
+  (description "E07-T02 Seal one evidence object per supported turn")
   (acceptance "Synthetic turns seal under a versioned profile and exercise distinct, repeat and conflicting events."))
 (normally r-ready-seal-turn-peos
   (and task-seal-turn-peos)
@@ -35,7 +35,7 @@
 (given task-write-turns-to-forgejo)
 (meta task-write-turns-to-forgejo
   (description "E07-T03 Record Copilot turns in Forgejo")
-  (acceptance "The qualified action returns a verified Forgejo receipt, with replay and an explicit write-failure state."))
+  (acceptance "The qualified action returns a verified Forgejo receipt and starts one Purview check per turn. Replay, write failure and linked parity outcomes are verified."))
 (normally r-ready-write-turns-to-forgejo
   (and task-write-turns-to-forgejo completed-qualify-copilot-source completed-seal-turn-peos)
   ready-write-turns-to-forgejo)
@@ -46,7 +46,7 @@
 (given task-build-entra-reader)
 (meta task-build-entra-reader
   (description "E07-T04 Build the Entra timeline")
-  (acceptance "An owner and group reviewer can read captured turns and another signed-in user is denied."))
+  (acceptance "An owner and group reviewer can read captured turns with write and Purview statuses. Access is denied to another signed-in user."))
 (normally r-ready-build-entra-reader
   (and task-build-entra-reader completed-write-turns-to-forgejo)
   ready-build-entra-reader)
@@ -57,7 +57,7 @@
 (given task-finalise)
 (meta task-finalise
   (description "E07-T99 Run and verify the PoC B demo")
-  (acceptance "An independent reviewer traces four turns across two threads from the read view and the verified Forgejo clone."))
+  (acceptance "An independent reviewer traces four turns across two threads, their Purview check outcomes and the source file label from the read view and verified Forgejo clone."))
 (normally r-ready-finalise
   (and task-finalise completed-build-entra-reader)
   ready-finalise)
@@ -79,7 +79,7 @@
 (given task-add-claude-source)
 (meta task-add-claude-source
   (description "E07-T06 Record a live Claude turn")
-  (acceptance "A verified Claude chat PEO uses the same profile and Entra access checks."))
+  (acceptance "A verified Claude chat evidence object uses the same profile and Entra access checks."))
 (normally r-ready-add-claude-source
   (and task-add-claude-source completed-finalise stretch-claude-selected)
   ready-add-claude-source)

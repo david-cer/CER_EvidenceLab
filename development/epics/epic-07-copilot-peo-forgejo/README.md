@@ -2,18 +2,19 @@
 
 **Status** Draft. Source review complete. Tenant capability and live capture remain to be checked.
 
-Use one custom Copilot Studio agent in the tenant's supported Teams or Microsoft 365 chat surface. Start with the signed-consent question and an invented test pack from the existing Copilot proposal. The user types and receives a reply in the usual chat surface. Each supported completed turn produces one sealed PEO (an `evidence/0` record) in private Forgejo. The reply includes an **Open evidence log** link when the write is confirmed. [Copilot proposal](../../../spec/Copilot.md)
+Use one custom Copilot Studio agent in the tenant's supported Teams or Microsoft 365 chat surface. Start with the signed-consent question and an approved synthetic test pack containing a labelled SharePoint document. The user types and receives a reply in the usual chat surface. Each supported completed turn produces one sealed evidence object (an `evidence/0` record) in private Forgejo. The reply includes an **Open evidence log** link when the write is confirmed. [Copilot proposal](../../../spec/Copilot.md)
 
 ## Demo
 
 1. As the same Entra user, ask two supported questions in each of two fresh Copilot threads. Use the same question in both threads once to show that distinct turns have distinct records.
-2. After each reply, open the evidence log. The timeline gains one row per supported turn. It shows the time, thread, prompt, reply and a detail link with the PEO ID and Forgejo commit.
+2. After each reply, open the evidence log. The timeline gains one row per supported turn. Open the labelled document's turn and show the source version, sensitivity label and Graph observation time alongside the evidence object ID and commit. [Source label finding](findings/03-source-sensitivity-labels.md)
 3. Sign in as a member of the authorised Entra reviewer group and open the demo log without either chat thread. Try the same direct link as another signed-in user outside that group and confirm access is denied. The owner can see their own turns across both threads.
-4. Replay one action in the test harness and confirm the same PEO and commit come back with the same row count. Exercise an unavailable writer and confirm Copilot reports the logging failure. Verify a signed export from a fresh Forgejo clone against the separately recorded checkpoint and public key.
+4. Show a saved turn with **Purview pending**, then show the outcome from the approved audit result. For a matched result, point to the shared Microsoft message ID and the fields checked. Use a labelled fixture to show mismatch and unavailable results.
+5. Replay one action in the test harness and confirm the same evidence object and commit come back with the same turn count. Exercise an unavailable writer and confirm Copilot reports the logging failure. Verify the portable evidence objects in a signed export from a fresh Forgejo clone against the separately recorded checkpoint and public key.
 
-**Working route** A Copilot Studio action calls an Entra-protected EvidenceLab endpoint. The backend saves the reply it returns, seals the PEO and writes the commit. The agent sends the saved reply directly in chat. A small Entra-authenticated web view reads verified records through the backend. The channel, OAuth wiring and stable turn ID must pass E07-T01 before connecting the live writer. [Integration finding](findings/02-microsoft-integration.md)
+**Working route** A Copilot Studio action calls an Entra-protected EvidenceLab endpoint. The backend seals the reply and commits the evidence object and a durable Purview check request together. The agent sends the saved reply after Forgejo confirms the write. The check runs as audit data becomes available and appends an outcome linked to the original object. The Entra read view shows both statuses. E07-T01 qualifies the live action and checks which Microsoft identifiers are shared. [Integration finding](findings/02-microsoft-integration.md)
 
-**Scope** One test tenant, dedicated private Forgejo repository, one supported conversation flow, one approved synthetic pack, a basic read-only timeline and record detail. Ordinary Copilot-wide capture, assessor review and amendments, Pneuma recall and production deployment are follow-up scope. The demo measures the reply returned by the action and checks it against the displayed reply during rehearsal.
+**Scope** One test tenant, dedicated private Forgejo repository, one supported conversation flow, one approved synthetic pack with one labelled source document, a basic read-only timeline and record detail. Ordinary Copilot-wide capture, assessor review and amendments, Pneuma recall and production deployment are follow-up scope. The demo measures the reply returned by the action and checks it against the displayed reply during rehearsal.
 
 ## Reuse from prior tickets
 
@@ -33,14 +34,14 @@ These links identify specific outputs and design references. PoC B starts with t
 
 | Ticket | Entry | Outcome |
 |---|---|---|
-| [E07-T01 · Qualify the Copilot capture route](tickets/E07-T01-qualify-copilot-source.md) | Start here with the tenant owner | Proven channel, stable turn ID, reply rendering and end-user identity. |
-| [E07-T02 · Seal one PEO per turn](tickets/E07-T02-seal-turn-peos.md) | Synthetic fixtures | Versioned capture mapping and verified objects. |
-| [E07-T03 · Record turns in Forgejo](tickets/E07-T03-write-turns-to-forgejo.md) | T01 and T02 | Confirmed write per live turn, with safe replay and clear write status. |
+| [E07-T01 · Qualify the Copilot capture route](tickets/E07-T01-qualify-copilot-source.md) | Start here with the tenant owner | Proven action identity and reply rendering, with audit correlation and source label checks recorded. |
+| [E07-T02 · Seal one evidence object per turn](tickets/E07-T02-seal-turn-peos.md) | Synthetic fixtures | Versioned capture mapping and verified objects. |
+| [E07-T03 · Record turns in Forgejo](tickets/E07-T03-write-turns-to-forgejo.md) | T01 and T02 | Confirmed live write, safe replay and a linked Purview parity outcome. |
 | [E07-T04 · Build the Entra read view](tickets/E07-T04-build-entra-reader.md) | T03 | Authorised cross-thread timeline and record detail. |
 | [E07-T99 · Run and verify the demo](tickets/E07-T99-finalise.md) | T04 | Reproducible demo and independent verification. |
 
 ## Stretch
 
 - [E07-T05 · Add log filters](tickets/E07-T05-add-log-filters.md) by thread, date and capture source.
-- [E07-T06 · Record a live Claude turn](tickets/E07-T06-add-claude-source.md) using the same PEO profile with Claude provenance and Entra access.
+- [E07-T06 · Record a live Claude turn](tickets/E07-T06-add-claude-source.md) using the same evidence object profile with Claude provenance and Entra access.
 - [E07-T07 · Trial human and agent DID bindings](tickets/E07-T07-verify-did-bindings.md) with verified bindings, scoped authorisation and a revocation check.

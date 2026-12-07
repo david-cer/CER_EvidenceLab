@@ -6,7 +6,7 @@
 
 ## Tasks
 
-Choose an approved Claude-backed chat harness or an approved client hook that can observe the completed reply. Authenticate the human through the same Entra boundary. Record actual provider, client, agent and available model provenance and seal using the same PEO profile.
+Choose an approved Claude-backed chat harness or an approved client hook that can observe the completed reply. Authenticate the human through the same Entra boundary. Record actual provider, client, agent and available model provenance and seal using the same evidence object profile.
 
 ## Acceptance criteria
 

@@ -1,5 +1,7 @@
 EvidenceLab PoC B: Evidence log for a custom Copilot agent
 
+The first PoC B demo records one evidence object per supported turn in Forgejo and starts a Purview audit parity check with each write. Epic 07 records the demo and its acceptance checks. The proposal below covers the assessment and human review follow-up. [PoC B implementation plan](../development/epics/epic-07-copilot-peo-forgejo/README.md)
+
 Build one custom agent that returns a draft finding and a link to the evidence behind it. The test is whether a second person can open that link, check the exact source passage, and record a review without needing the original chat or asking the developer what happened.
 
 This follows the approach in Experiment Durable Evidence & Assessment Context: keep assessment services separate and preserve the evidence, proposed finding and human review in EvidenceLab. Your Teams update describes a Daintree proof of concept that writes discrete evidence objects to Forgejo. That’s the first integration point I’d check, but I haven’t verified the repository code or interfaces.
@@ -32,6 +34,6 @@ Evidence missing or conflicting: The agent shows the gap or conflict rather than
 Human review: The reviewer amends a draft; both the original and the amendment remain visible.
 Access or logging failure: An unauthorised user can’t see the evidence, and a failed write doesn’t produce a success link.
 
-First build task: Map those four record types to what CER_EvidenceLab/development already supports, then run one test pack through question → draft → saved log → human review before wiring up Copilot. Keep ordinary Microsoft 365 Copilot chat capture, Purview ingestion, CRM write-back and production deployment out of this first slice.
+First build task: Map those four record types to what CER_EvidenceLab/development already supports, then run one test pack through question → draft → saved log → human review before wiring up Copilot. Keep ordinary Microsoft 365 Copilot chat capture, bulk Purview ingestion, CRM write-back and production deployment out of this first slice.
 
 The spec deliberately separates what the agent saw, what it claimed, and what a human verified. That’s what makes the demo more useful than a chat transcript with citations.

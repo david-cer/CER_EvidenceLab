@@ -1,4 +1,4 @@
-# E07-T02 · Seal one PEO per supported turn
+# E07-T02 · Seal one evidence object per supported turn
 
 ## Summary
 
@@ -7,17 +7,19 @@
 ## Tasks
 
 1. Draft the versioned turn payload and document the supported source projection. Carry source channel, thread and turn, scoped owner and known agent references, capture or source time, prompt and reply, and available version and content hashes. Identify the service as the capture writer.
-2. Reuse EvidenceLab canonicalisation, content hashing and sealing to produce one evidence/0 assertion for each distinct fixture turn. Keep the stable source event key separate from the content-addressed PEO ID. Check exact replay, conflict and missing required data.
+2. Reuse EvidenceLab canonicalisation, content hashing and sealing to produce one evidence/0 assertion for each distinct fixture turn. Keep the stable source event key separate from the content-addressed object ID. Check exact replay, conflict and missing required data.
 3. Confirm the sealed values attribute the reply to the observed source. Limit the payload to approved synthetic content and references. Pin the schema path and hash alongside the example.
+4. Include fixture source label observations for a labelled file, a successful response with no labels, and an unavailable or version-uncertain read. Keep the source document and its label observation linked.
 
 ## Acceptance criteria
 
-- [ ] RULE-07-01 and RULE-07-02. Distinct fixtures across threads verify as distinct PEOs. A replay preserves the first receipt and a conflicting replay preserves the original and yields an explicit finding.
+- [ ] RULE-07-01 and RULE-07-02. Distinct fixtures across threads verify as distinct evidence objects. A replay preserves the first receipt and a conflicting replay preserves the original and yields an explicit finding.
 - [ ] RULE-07-05. Fixture labels and approved projected fields survive sealing. Required identity and content references can be checked against the supplied capture.
+- [ ] RULE-07-07. The projected label observation includes the approved authority and version evidence. An unverified read remains visibly distinct from a successful empty response.
 
 ## Verification
 
-Run the CLI object verifier and the same-key, distinct-thread and conflicting-input cases. Record sample PEO IDs, schema hash and the profile.
+Run the CLI object verifier and the same-key, distinct-thread and conflicting-input cases. Record sample object IDs, schema hash and the profile.
 
 ## Notes
 
