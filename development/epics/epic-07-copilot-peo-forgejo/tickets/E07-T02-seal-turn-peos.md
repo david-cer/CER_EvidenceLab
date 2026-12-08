@@ -6,15 +6,15 @@
 
 ## Tasks
 
-1. Draft the versioned turn payload and document the supported source projection. Carry source channel, thread and turn, scoped owner and known agent references, capture or source time, prompt and reply, and available version and content hashes. Identify the service as the capture writer.
+1. Draft the versioned turn payload with channel, thread and turn, scoped owner and known agent references, source or capture time, pinned pack, script and configuration versions, and the origin of each identifier. Identify the service as the capture writer.
 2. Reuse EvidenceLab canonicalisation, content hashing and sealing to produce one evidence/0 assertion for each distinct fixture turn. Keep the stable source event key separate from the content-addressed object ID. Check exact replay, conflict and missing required data.
-3. Confirm the sealed values attribute the reply to the observed source. Limit the payload to approved synthetic content and references. Pin the schema path and hash alongside the example.
+3. Allow only the scripted synthetic prompts and their approved fixture replies. Resolve exact prompt and reply bytes in the protected pack and seal their versioned references and canonical hashes. Reject unscripted input before sealing and keep its text out of service logs. Pin the schema path and hash alongside the example.
 4. Include fixture source label observations for a labelled file, a successful response with no labels, and an unavailable or version-uncertain read. Keep the source document and its label observation linked.
 
 ## Acceptance criteria
 
 - [ ] RULE-07-01 and RULE-07-02. Distinct fixtures across threads verify as distinct evidence objects. A replay preserves the first receipt and a conflicting replay preserves the original and yields an explicit finding.
-- [ ] RULE-07-05. Fixture labels and approved projected fields survive sealing. Required identity and content references can be checked against the supplied capture.
+- [ ] RULE-07-05. Approved references resolve and verify against their hashes. An unscripted input creates no turn object and its text is absent from the log and export.
 - [ ] RULE-07-07. The projected label observation includes the approved authority and version evidence. An unverified read remains visibly distinct from a successful empty response.
 
 ## Verification

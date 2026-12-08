@@ -4,9 +4,17 @@ claims:
     kind: defeasible
     status: open
     text: "Each supported live Copilot turn can be traced across threads to one committed, independently verifiable evidence object and an auditable Purview check."
-    evidence_refs: [findings/01-source-spec-review.md, findings/02-microsoft-integration.md]
+    evidence_refs: [findings/01-source-spec-review.md, findings/02-microsoft-integration.md, findings/04-host-identity-and-data-boundary.md]
     defeaters:
-      - text: "The connector cannot bind the user, turn or returned reply, a repeat creates another evidence object, or a displayed receipt lacks a matching log revision."
+      - text: "The connector fails to bind the actual user or stable source turn."
+        mitigating_ticket: E07-T01
+      - text: "The displayed reply differs from the saved reply in the checked representation."
+        mitigating_ticket: E07-T01
+      - text: "The log or service logs retain unscripted content."
+        mitigating_ticket: E07-T02
+      - text: "A repeat creates another turn evidence object."
+        mitigating_ticket: E07-T03
+      - text: "A success link appears after a failed or unconfirmed write, or its log revision lacks the referenced object."
         mitigating_ticket: E07-T03
       - text: "A saved turn loses its parity request, audit latency delays the chat receipt, or a match is claimed without a shared message ID and compared fields."
         mitigating_ticket: E07-T03

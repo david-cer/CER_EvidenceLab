@@ -1,5 +1,5 @@
 contract_id: epic-07-copilot-peo-forgejo
-version: 0.2.0
+version: 0.3.0
 epic: CER-EPIC-07
 name: "PoC B · Copilot evidence log"
 scope: "Record one evidence object per supported completed turn from a custom Copilot Studio agent across two chat threads. Publish to a private CER-owned versioned evidence log, start a Purview parity check with each write, and serve a read-only timeline under Entra access control in a test tenant."
@@ -14,21 +14,25 @@ governed_by:
   - "findings/01-source-spec-review.md"
   - "findings/02-microsoft-integration.md"
   - "findings/03-source-sensitivity-labels.md"
+  - "findings/04-host-identity-and-data-boundary.md"
 entry_requirements:
-  - "Fixture mapping uses the EvidenceLab CLI and the proven export round trip. E07-T01 records the approved test tenant, channel, synthetic inputs, HTTPS route and verified source identity before live wiring."
+  - "Fixture mapping and reader work can proceed on synthetic data. Before live writes, qualify the route in E07-T01, verify the test host in E07-T08 and record the owner decision for the approved demo scope."
 rules:
-  - RULE-07-01: "Each supported turn records its actual capture source, stable thread and turn identifiers, validated user and configured agent references, approved prompt and returned reply, capture or source time, and relevant versions and source references. Preserve provenance for the backend reply and compare it to the demo display."
+  - RULE-07-01: "Each supported turn records its actual capture source, stable thread and turn identifiers, validated user and configured agent references, approved prompt and returned reply references and hashes, source or capture time, and pack, script, agent and action configuration versions. Record the model if used and observable. Compare the saved reply with what the channel displays."
   - RULE-07-02: "Seal one evidence/0 assertion with a versioned EvidenceLab turn schema per distinct source turn. Use an idempotency key over source, agent, authorised user reference, thread and stable turn ID. A repeat returns the existing receipt. Conflicting input under the same key produces a finding and preserves the original."
-  - RULE-07-03: "Save exact evidence object bytes to the private CER-owned versioned evidence log. Confirm the saved revision contains the object before returning its log link. An interrupted or refused write reports its state and can be retried without a duplicate. A fresh export at the pinned revision verifies against a separately recorded signed checkpoint and public key."
-  - RULE-07-04: "Validate Entra tenant, issuer, audience, signature, expiry and the required scope or app role. Derive ownership from the validated principal. Recheck ownership or the assigned reviewer role on each list and detail request before reading or returning records. Keep direct log access at the backend or with authorised custodians."
-  - RULE-07-05: "Use approved synthetic material and the permitted projection. Put approved display text or controlled references in the evidence object, render text safely, and keep credentials and raw token claims outside the export. The UI exposes a plain timeline, record detail and distinct log write and Purview parity statuses."
+  - RULE-07-03: "Save exact evidence object bytes to the private CER-owned versioned evidence log. Confirm the saved revision contains the object before returning its log link. Use the agreed response budget and report pending or failed writes with a replay-safe status. A fresh export at the pinned revision verifies against a separately recorded signed checkpoint and public key."
+  - RULE-07-04: "Validate Entra tenant, issuer, signature, audience, expiry and required scope or role. Require the evidence API audience and approved client application for capture. Derive ownership from the validated principal. Check ownership or reviewer role on each list and detail request. Keep direct log access at the backend or with authorised custodians."
+  - RULE-07-05: "Accept scripted synthetic prompts from the approved pack and reject other input before sealing. Keep prompt and reply bytes in their protected source and seal their versioned references and hashes. Keep credentials, raw claims and unscripted text out of exports and service logs. Render authorised text safely and show distinct log write and Purview statuses."
   - RULE-07-06: "Save one durable Purview parity request in the same log revision as each Copilot turn. Process the request asynchronously using authorised audit data and append a linked outcome. Replaying the turn reuses its request. The chat receipt depends on the confirmed write."
   - RULE-07-07: "Record the source document's assigned sensitivity labels from an authoritative read bound to the source version used. Preserve the label IDs, label tenants, assignment methods, version and observation time. Distinguish an empty successful response from an unverified read or version. Publish the approved synthetic projection to the evidence log."
+  - RULE-07-08: "Use an approved HTTPS test backend reachable from the selected Copilot channel with a private path to the log. Record owner approval for the route, connector policy, synthetic scope, region and data movement, retention and credential custody before enabling live writes."
 capture_contract:
   source: "An authenticated Copilot action carrying the supported turn's stable ID, thread ID and approved input. Distinguish live and fixture sources. E07-T01 confirms the actual connector fields and identity binding."
+  reply: "Return a fixed, versioned reply selected by the supported synthetic prompt and pack. E07-T01 compares the bound prompt, returned reply and displayed text in the selected channel. Record channel claims and validated identities with their sources."
   evidence_object: "An evidence/0 assertion sealed with the existing CLI or core. Pin schema reference and hash, captured bytes or canonical content hashes, source channel, identified turn and actor provenance. Use EvidenceLab's PoC profile and record that profile in the handoff."
   identity: "Derive the subject's protected owner mapping from validated Entra tid and oid. Bind agent and writer identities to deployment configuration. Store a scoped pseudonymous owner reference in the export."
   receipt: "Return the saved reply, evidence object ID, log revision and authorised detail URL after confirmation. Persist or recover the exact saved result for an identical retry."
+  write_budget: "Use 10 seconds as an initial measurement target for the confirmed write. E07-T01 records the available action budget and agrees the pending response point. Provide the link after durable confirmation."
   source_label: "Use Graph v1.0 extractSensitivityLabels for the supported SharePoint demo file. Record drive and item IDs, version and ETag checks, exact source content hash and UTC observation time. Use confirmed tenant-and-label mappings for display names. Show it as the observed source document label."
 purview_parity:
   comparison: "Join by a unique, shared Microsoft message ID in the expected tenant. Compare the app identity, message role and any other verified fields agreed in E07-T01. Use actor and time to narrow searches. Record the fields actually compared and the approved audit reference. Audit metadata supports a metadata comparison."
@@ -41,8 +45,11 @@ purview_parity:
   resource_label: "Compare an audited resource label only after confirming the same resource in the linked audit event. Preserve the source and audit observations separately."
 open_items:
   - owner: "Copilot Studio maker and tenant administrator"
-    decision: "Confirm channel, licence, allowed connector and HTTPS service access, per-user authentication, stable IDs and prompt/reply binding."
+    decision: "Confirm channel, licence, actual connector and its Entra registrations, caller and user binding, stable IDs, prompt/reply checks and write budget."
     ticket: E07-T01
+  - owner: "CER demo, tenant and hosting owners"
+    decision: "Confirm the approved test runtime and ingress, connector policy, permitted identities and data, processing region, retention and secret custody."
+    ticket: E07-T08
   - owner: "Purview audit owner and Copilot Studio maker"
     decision: "Confirm shared Microsoft message IDs, approved audit access and projection, comparison fields and the retry window."
     ticket: E07-T01

@@ -1,39 +1,53 @@
-EvidenceLab PoC B: Evidence log for a custom Copilot agent
+# EvidenceLab PoC B · Evidence log for a custom Copilot agent
 
-The first PoC B demo records one evidence object per supported turn in a CER-owned versioned evidence log and starts a Purview audit parity check with each write. Epic 07 records the demo and its acceptance checks. The proposal below covers the assessment and human review follow-up. [PoC B implementation plan](../development/epics/epic-07-copilot-peo-forgejo/README.md)
+## First demo
 
-Build one custom agent that returns a draft finding and a link to the evidence behind it. The test is whether a second person can open that link, check the exact source passage, and record a review without needing the original chat or asking the developer what happened.
+A person chats with a custom Copilot Studio agent. Each supported turn leaves a verifiable evidence object in a CER-owned versioned evidence log. An authorised reviewer can check what was asked, what the agent returned and which document it used from one log across chat threads.
 
-This follows the approach in Experiment Durable Evidence & Assessment Context: keep assessment services separate and preserve the evidence, proposed finding and human review in EvidenceLab. Your Teams update describes a Daintree proof of concept that writes discrete evidence objects to a versioned repository. That’s the first integration point I’d check, but I haven’t verified the repository code or interfaces.
+Use a scripted signed-consent question and an approved synthetic test pack with a labelled SharePoint document. The backend returns a fixed, versioned demo reply. Check the displayed reply against the saved reply in the actual Copilot channel. Save approved prompt and reply references and their hashes so a reviewer can resolve the exact versions through the authorised view.
 
-1. Demo scope
+- **Capture and access** A test HTTPS backend validates the Entra user and calling app. The owner and approved Entra reviewer group can open the log. Access is denied to other signed-in users.
+- **Write confirmation** Copilot shows **Open evidence log** after the saved revision is confirmed. A pending or failed write shows its status. Replaying the same turn retrieves the saved receipt when the write is confirmed.
+- **Source label** Microsoft Graph supplies the label assigned to the test document. Bind the observation to the document version the agent used. Show the label, version and observation time.
+- **Audit parity** Start a Purview check with each write. Once audit data is available, join on the shared Microsoft message ID, compare the agreed fields and append the outcome. If the message cannot be matched unambiguously, record the unverified outcome. The evidence log shows write and audit status separately.
+- **Independent verification** A reviewer retrieves a fresh export at a pinned revision and verifies it against a separately held signed checkpoint and public key.
 
-Use one VNRA-style documentary check, one approved test pack, and one reviewer. For example:“Does this test pack include a signed consent form?” Use an approved non-sensitive pack, not a live application. The agent reports what the pack shows, not whether the application meets a legal requirement. That keeps the PoC within the assessor-support boundary described in ARG - Solution Architecture - AI - VNRA Prototype.
+Epic 07 owns the tenant and hosting checks, demo data boundary and acceptance tests. [Epic 07 implementation plan](../development/epics/epic-07-copilot-peo-forgejo/README.md)
 
-What the user sees: a draft finding, any evidence gaps, and an Open evidence log link.
- What the reviewer sees: the exact passage, source version and location, what the agent proposed, and a way to accept, amend or reject it.
+## Assessment and human review follow-up
 
-2. How it works
-The custom agent calls one assessment tool with a question or criterion ID and an approved test-pack ID. It doesn’t answer this check from general knowledge or search outside the pack.
-The backend retrieves passages and records what was actually sent to the model. Keep three things distinct: passages retrieved, passages supplied to the model, and passages cited for a finding. If an upstream service only exposes citations, label them as such rather than claiming to know its full retrieval context.
-The backend validates and saves the draft. Every cited evidence ID must resolve to a passage supplied for that run. That check proves the reference is traceable, not that the passage supports the finding. If evidence is missing or contradictory, say so. If the log can’t be saved, don’t present the finding as logged.
-The agent displays the saved finding and link without rewriting it. The reviewer adds a separate, timestamped review record. An amendment never overwrites the original AI draft.
-3. Minimum build
-Component	Proposed PoC contractRun	Run ID, question or criterion version, test-pack ID, timestamp, agent and model/configuration versions, draft output and status.
-Evidence	Evidence ID, source document ID and version, page or section, retrieval time, and exact excerpt or a protected reference to it. Record whether it was retrieved, supplied or cited.
-Finding	Finding text, linked evidence IDs, and a draft status: evidence found, insufficient evidence, or conflicting evidence.
-Review	Finding ID, authenticated reviewer, timestamp, accepted / amended / rejected, and a note. Append the review; preserve the draft.
+Build on the capture path so a custom agent can return a draft finding and a link to the evidence behind it. A second person can open the link, check the exact source passage and record a review. This follows the approach in *Experiment Durable Evidence & Assessment Context*. Keep assessment services separate and preserve the evidence, proposed finding and human review in EvidenceLab.
 
-Proposed interface: POST /assessment-runs returns the saved draft, run ID and log link. An authenticated read view shows the record, and a separate review action appends the reviewer’s outcome. These are proposed interfaces, not confirmed repo endpoints. Restrict the test pack and evidence view to the approved demo group, and check authorisation when the log is opened, not just when the link is issued.
+### Demo scope
 
-Copilot front end: If the CER environment permits it, use a custom Copilot Studio agent to call the backend through an authenticated tool. Microsoft documents an OpenAPI-based REST tool route for the standard harness as preview, with maker and licensing prerequisites. Confirm that route before committing to it. If it’s blocked, prove the evidence flow in the existing dev harness and add the Copilot front end later.
+Use one VNRA-style documentary check, one approved synthetic test pack and one reviewer. For example, ask “Does this test pack include a signed consent form?” The agent reports what the pack shows within the assessor-support boundary described in *ARG — Solution Architecture — AI — VNRA Prototype*.
 
-4. What counts as a pass
-Evidence present: A reviewer opens the log from the answer and locates the exact passage in the recorded source version without using the chat.
-Evidence missing or conflicting: The agent shows the gap or conflict rather than asserting the check passed. A made-up citation ID is rejected.
-Human review: The reviewer amends a draft; both the original and the amendment remain visible.
-Access or logging failure: An unauthorised user can’t see the evidence, and a failed write doesn’t produce a success link.
+- The user sees a draft finding, evidence gaps and an **Open evidence log** link.
+- The reviewer sees the exact passage, source version and location, and the draft. They can accept, amend or reject it.
 
-First build task: Map those four record types to what CER_EvidenceLab/development already supports, then run one test pack through question → draft → saved log → human review before wiring up Copilot. Keep ordinary Microsoft 365 Copilot chat capture, bulk Purview ingestion, CRM write-back and production deployment out of this first slice.
+### How it works
 
-The spec deliberately separates what the agent saw, what it claimed, and what a human verified. That’s what makes the demo more useful than a chat transcript with citations.
+1. The custom agent calls one assessment tool with a question or criterion ID and an approved test-pack ID. The tool uses sources from that pack.
+2. The backend retrieves passages and records what it actually supplied to the model. Preserve which passages were retrieved, supplied or cited. If the upstream service exposes citations alone, record them as citations.
+3. Validate and save the draft. Each cited evidence ID must resolve to a passage supplied for the run. Record missing or conflicting evidence explicitly.
+4. The agent displays the saved draft and link after the write is confirmed. The authenticated reviewer checks whether the passages support the draft and appends a timestamped decision. An amendment preserves the original draft.
+
+### Minimum records
+
+| Record | Proposed fields |
+|---|---|
+| Run | Run ID, question or criterion version, pack ID, timestamp, agent and model/configuration versions, draft output and status. |
+| Evidence | Evidence ID, source document ID and version, page or section, retrieval time, exact excerpt or protected reference, and whether it was retrieved, supplied or cited. |
+| Finding | Draft text, linked evidence IDs and status of evidence found, insufficient evidence or conflicting evidence. |
+| Review | Finding ID, authenticated reviewer, timestamp, decision of accepted, amended or rejected, and a note. |
+
+**Proposed interface** `POST /assessment-runs` returns the saved draft, run ID and evidence link. An authenticated view checks access when it opens the record. A separate review action appends the reviewer’s decision. The tool connection uses the Copilot channel and end-user access qualified in Epic 07. [Copilot Studio REST tools](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-rest-api)
+
+### Acceptance checks
+
+- **Evidence present** A reviewer opens the link and locates the exact passage in the recorded source version.
+- **Evidence missing or conflicting** The agent shows the gap or conflict. The backend rejects a made-up citation ID.
+- **Human review** A reviewer amends a draft and both versions remain visible.
+- **Access or logging failure** An unauthorised caller receives no evidence. The chat shows a success link only for a confirmed write.
+
+Start the follow-up in the development harness by mapping the four records to existing EvidenceLab interfaces and exercising the approved pack through question, draft, saved evidence and review. Connect the qualified Copilot front end once that works. Ordinary Microsoft 365 Copilot chat capture, bulk Purview ingestion, CRM write-back and production deployment are separate scopes.

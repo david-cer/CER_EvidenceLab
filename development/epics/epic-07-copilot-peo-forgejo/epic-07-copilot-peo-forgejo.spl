@@ -1,11 +1,13 @@
 ; CER-EPIC-07
 ; Record each claim review, the contract check and the independent review after evidence exists.
+; Assert live-demo-approved with the recorded CER and tenant owner decision after the
+; capture route, test host and approved synthetic data boundary are verified.
 ; Stretch selection facts are optional and do not enter the base closure rule.
 
 (meta plan
   (id "CER-EPIC-07")
   (title "PoC B Copilot evidence log")
-  (version "0.2.0")
+  (version "0.3.0")
   (status "draft")
   (spec "development/epics/epic-07-copilot-peo-forgejo/epic-07.contract.yaml"))
 
@@ -13,7 +15,7 @@
 (given task-qualify-copilot-source)
 (meta task-qualify-copilot-source
   (description "E07-T01 Qualify the Copilot capture route")
-  (acceptance "The approved channel supplies a stable turn ID and trusted user binding, renders the action's saved reply and records audit correlation and source label prerequisites."))
+  (acceptance "The approved channel supplies a stable turn ID and trusted user and caller binding. The displayed reply matches the saved scripted reply. Audit, source label and timing checks are recorded."))
 (normally r-ready-qualify-copilot-source
   (and task-qualify-copilot-source)
   ready-qualify-copilot-source)
@@ -32,12 +34,23 @@
   (and ready-seal-turn-peos)
   assign-to-seal-turn-peos-engineer)
 
+(given task-host-demo-backend)
+(meta task-host-demo-backend
+  (description "E07-T08 Host the PoC B test backend")
+  (acceptance "The approved HTTPS test backend is reachable from the chosen channel and reaches the private evidence log. Its identity, data boundary and hosting controls are recorded."))
+(normally r-ready-host-demo-backend
+  (and task-host-demo-backend)
+  ready-host-demo-backend)
+(normally r-assign-host-demo-backend
+  (and ready-host-demo-backend)
+  assign-to-host-demo-backend-engineer)
+
 (given task-write-turns-to-forgejo)
 (meta task-write-turns-to-forgejo
   (description "E07-T03 Record Copilot turns in the evidence log")
   (acceptance "The qualified action returns a verified log revision and starts one Purview check per turn. Replay, write failure and linked parity outcomes are verified."))
 (normally r-ready-write-turns-to-forgejo
-  (and task-write-turns-to-forgejo completed-qualify-copilot-source completed-seal-turn-peos)
+  (and task-write-turns-to-forgejo completed-qualify-copilot-source completed-seal-turn-peos completed-host-demo-backend live-demo-approved)
   ready-write-turns-to-forgejo)
 (normally r-assign-write-turns-to-forgejo
   (and ready-write-turns-to-forgejo)
@@ -46,9 +59,9 @@
 (given task-build-entra-reader)
 (meta task-build-entra-reader
   (description "E07-T04 Build the Entra timeline")
-  (acceptance "An owner and group reviewer can read captured turns with write and Purview statuses. Access is denied to another signed-in user."))
+  (acceptance "Fixtures show an owner and reviewer can read turns and linked statuses. Another signed-in user is denied. Live access is checked in finalisation."))
 (normally r-ready-build-entra-reader
-  (and task-build-entra-reader completed-write-turns-to-forgejo)
+  (and task-build-entra-reader completed-seal-turn-peos)
   ready-build-entra-reader)
 (normally r-assign-build-entra-reader
   (and ready-build-entra-reader)
@@ -59,7 +72,7 @@
   (description "E07-T99 Run and verify the PoC B demo")
   (acceptance "An independent reviewer traces four turns across two threads, their Purview check outcomes and the source file label from the read view and verified export."))
 (normally r-ready-finalise
-  (and task-finalise completed-build-entra-reader)
+  (and task-finalise completed-write-turns-to-forgejo completed-build-entra-reader)
   ready-finalise)
 (normally r-assign-finalise
   (and ready-finalise)
@@ -99,7 +112,7 @@
   assign-to-verify-did-bindings-reviewer)
 
 (normally r-closure
-  (and completed-qualify-copilot-source completed-seal-turn-peos completed-write-turns-to-forgejo completed-build-entra-reader completed-finalise contract-rules-hold review-evidence-recorded claim-07-01-cleared claim-07-02-cleared)
+  (and completed-qualify-copilot-source completed-seal-turn-peos completed-host-demo-backend live-demo-approved completed-write-turns-to-forgejo completed-build-entra-reader completed-finalise contract-rules-hold review-evidence-recorded claim-07-01-cleared claim-07-02-cleared)
   epic-07-closure-ready)
 
 (normally r-claim-07-01-reviewed
