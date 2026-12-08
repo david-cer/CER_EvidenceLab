@@ -1,10 +1,10 @@
 contract_id: epic-07-copilot-peo-forgejo
 version: 0.2.0
 epic: CER-EPIC-07
-name: "PoC B · Copilot turn evidence in Forgejo"
-scope: "Record one evidence object per supported completed turn from a custom Copilot Studio agent across two chat threads. Publish in private Forgejo, start a Purview parity check with each write, and serve a read-only timeline under Entra access control in a test tenant."
+name: "PoC B · Copilot evidence log"
+scope: "Record one evidence object per supported completed turn from a custom Copilot Studio agent across two chat threads. Publish to a private CER-owned versioned evidence log, start a Purview parity check with each write, and serve a read-only timeline under Entra access control in a test tenant."
 goals:
-  - "Four supported turns across two fresh threads produce four distinct committed turn evidence objects, visible to their Entra owner and the approved reviewer group."
+  - "Four supported turns across two fresh threads produce four distinct saved turn evidence objects, visible to their Entra owner and the approved reviewer group."
   - "Access is denied to a signed-in user outside the audience. A reviewer verifies the export and traces displayed replies and Purview check results to the captured objects."
   - "An authorised reviewer can trace the sensitivity label shown for the synthetic source document to the label observation on the SharePoint item used in the turn."
 governed_by:
@@ -15,29 +15,29 @@ governed_by:
   - "findings/02-microsoft-integration.md"
   - "findings/03-source-sensitivity-labels.md"
 entry_requirements:
-  - "Fixture mapping uses the EvidenceLab CLI and the proven Forgejo round trip. E07-T01 records the approved test tenant, channel, synthetic inputs, HTTPS route and verified source identity before live wiring."
+  - "Fixture mapping uses the EvidenceLab CLI and the proven export round trip. E07-T01 records the approved test tenant, channel, synthetic inputs, HTTPS route and verified source identity before live wiring."
 rules:
   - RULE-07-01: "Each supported turn records its actual capture source, stable thread and turn identifiers, validated user and configured agent references, approved prompt and returned reply, capture or source time, and relevant versions and source references. Preserve provenance for the backend reply and compare it to the demo display."
   - RULE-07-02: "Seal one evidence/0 assertion with a versioned EvidenceLab turn schema per distinct source turn. Use an idempotency key over source, agent, authorised user reference, thread and stable turn ID. A repeat returns the existing receipt. Conflicting input under the same key produces a finding and preserves the original."
-  - RULE-07-03: "Commit exact evidence object bytes to the dedicated private Forgejo repository. Confirm the remote commit contains the object before returning its log link. An interrupted or refused write reports its state and can be retried without a duplicate. A fresh clone verifies against a separately recorded signed checkpoint and public key."
-  - RULE-07-04: "Validate Entra tenant, issuer, audience, signature, expiry and the required scope or app role. Derive ownership from the validated principal. Recheck ownership or the assigned reviewer role on each list and detail request before reading or returning records. Keep Forgejo access at the backend or with authorised custodians."
-  - RULE-07-05: "Use approved synthetic material and the permitted projection. Put approved display text or controlled references in the evidence object, render text safely, and keep credentials and raw token claims outside the export. The UI exposes a plain timeline, record detail and distinct Forgejo write and Purview parity statuses."
-  - RULE-07-06: "Commit one durable Purview parity request with each Copilot turn. Process the request asynchronously using authorised audit data and append a linked outcome. Replaying the turn reuses its request. The chat receipt depends on the Forgejo commit."
-  - RULE-07-07: "Record the source document's assigned sensitivity labels from an authoritative read bound to the source version used. Preserve the label IDs, label tenants, assignment methods, version and observation time. Distinguish an empty successful response from an unverified read or version. Use the approved synthetic projection for Forgejo publication."
+  - RULE-07-03: "Save exact evidence object bytes to the private CER-owned versioned evidence log. Confirm the saved revision contains the object before returning its log link. An interrupted or refused write reports its state and can be retried without a duplicate. A fresh export at the pinned revision verifies against a separately recorded signed checkpoint and public key."
+  - RULE-07-04: "Validate Entra tenant, issuer, audience, signature, expiry and the required scope or app role. Derive ownership from the validated principal. Recheck ownership or the assigned reviewer role on each list and detail request before reading or returning records. Keep direct log access at the backend or with authorised custodians."
+  - RULE-07-05: "Use approved synthetic material and the permitted projection. Put approved display text or controlled references in the evidence object, render text safely, and keep credentials and raw token claims outside the export. The UI exposes a plain timeline, record detail and distinct log write and Purview parity statuses."
+  - RULE-07-06: "Save one durable Purview parity request in the same log revision as each Copilot turn. Process the request asynchronously using authorised audit data and append a linked outcome. Replaying the turn reuses its request. The chat receipt depends on the confirmed write."
+  - RULE-07-07: "Record the source document's assigned sensitivity labels from an authoritative read bound to the source version used. Preserve the label IDs, label tenants, assignment methods, version and observation time. Distinguish an empty successful response from an unverified read or version. Publish the approved synthetic projection to the evidence log."
 capture_contract:
   source: "An authenticated Copilot action carrying the supported turn's stable ID, thread ID and approved input. Distinguish live and fixture sources. E07-T01 confirms the actual connector fields and identity binding."
   evidence_object: "An evidence/0 assertion sealed with the existing CLI or core. Pin schema reference and hash, captured bytes or canonical content hashes, source channel, identified turn and actor provenance. Use EvidenceLab's PoC profile and record that profile in the handoff."
   identity: "Derive the subject's protected owner mapping from validated Entra tid and oid. Bind agent and writer identities to deployment configuration. Store a scoped pseudonymous owner reference in the export."
-  receipt: "Return the saved reply, evidence object ID, remote commit and authorised detail URL after confirmation. Persist or recover the exact saved result for an identical retry."
+  receipt: "Return the saved reply, evidence object ID, log revision and authorised detail URL after confirmation. Persist or recover the exact saved result for an identical retry."
   source_label: "Use Graph v1.0 extractSensitivityLabels for the supported SharePoint demo file. Record drive and item IDs, version and ETag checks, exact source content hash and UTC observation time. Use confirmed tenant-and-label mappings for display names. Show it as the observed source document label."
 purview_parity:
   comparison: "Join by a unique, shared Microsoft message ID in the expected tenant. Compare the app identity, message role and any other verified fields agreed in E07-T01. Use actor and time to narrow searches. Record the fields actually compared and the approved audit reference. Audit metadata supports a metadata comparison."
   outcomes:
-    pending: "A committed request is waiting for audit data or a retry within the agreed check window."
+    pending: "A saved request is waiting for audit data or a retry within the agreed check window."
     matched: "A unique shared message ID and all agreed comparison fields agree."
     mismatch: "A confirmed message link has conflicting comparable metadata."
     unverified: "The match cannot be established. Record why, such as ambiguous IDs, unavailable access or the check window expiring."
-  publication: "Append a parity evidence object linked to the turn object ID. Record the outcome, checked fields, check time and an approved audit event reference or permitted hash where available. Preserve the initial object and commit receipt."
+  publication: "Append a parity evidence object linked to the turn object ID. Record the outcome, checked fields, check time and an approved audit event reference or permitted hash where available. Preserve the initial object and write receipt."
   resource_label: "Compare an audited resource label only after confirming the same resource in the linked audit event. Preserve the source and audit observations separately."
 open_items:
   - owner: "Copilot Studio maker and tenant administrator"
@@ -49,13 +49,13 @@ open_items:
   - owner: "SharePoint test-pack owner, Purview label owner and Entra app owner"
     decision: "Choose the supported synthetic file and approved label mapping. Confirm enabled labelling, allowed Graph permission and caller, and version binding."
     ticket: E07-T01
-  - owner: "EvidenceLab and Forgejo custodians"
-    decision: "Confirm demo repository, write and read access, credential custody, retention, checkpoint handoff and expected write latency."
+  - owner: "EvidenceLab and CER evidence log custodians"
+    decision: "Confirm the private demo log, write and read access, credential custody, retention, checkpoint handoff and expected write latency."
     ticket: E07-T03
   - owner: "Entra application owner and test-data owner"
     decision: "Agree the cohort, owner and reviewer assignments, the synthetic pack and the permitted projection."
     ticket: E07-T04
-handoff: "Provide the channel and endpoint configuration references, pinned schema and source revisions, four turn evidence object IDs and commits, source file label observation, Purview outcomes, export and checkpoint, role and failure checks, observed latency and reviewer result."
+handoff: "Provide the channel and endpoint configuration references, pinned schema and source revisions, four turn evidence object IDs and log revisions, source file label observation, Purview outcomes, export and checkpoint, role and failure checks, observed latency and reviewer result."
 implementation_status:
   scope: draft
   live_route: unverified

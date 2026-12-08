@@ -1,10 +1,10 @@
 EvidenceLab PoC B: Evidence log for a custom Copilot agent
 
-The first PoC B demo records one evidence object per supported turn in Forgejo and starts a Purview audit parity check with each write. Epic 07 records the demo and its acceptance checks. The proposal below covers the assessment and human review follow-up. [PoC B implementation plan](../development/epics/epic-07-copilot-peo-forgejo/README.md)
+The first PoC B demo records one evidence object per supported turn in a CER-owned versioned evidence log and starts a Purview audit parity check with each write. Epic 07 records the demo and its acceptance checks. The proposal below covers the assessment and human review follow-up. [PoC B implementation plan](../development/epics/epic-07-copilot-peo-forgejo/README.md)
 
 Build one custom agent that returns a draft finding and a link to the evidence behind it. The test is whether a second person can open that link, check the exact source passage, and record a review without needing the original chat or asking the developer what happened.
 
-This follows the approach in Experiment Durable Evidence & Assessment Context: keep assessment services separate and preserve the evidence, proposed finding and human review in EvidenceLab. Your Teams update describes a Daintree proof of concept that writes discrete evidence objects to Forgejo. That’s the first integration point I’d check, but I haven’t verified the repository code or interfaces.
+This follows the approach in Experiment Durable Evidence & Assessment Context: keep assessment services separate and preserve the evidence, proposed finding and human review in EvidenceLab. Your Teams update describes a Daintree proof of concept that writes discrete evidence objects to a versioned repository. That’s the first integration point I’d check, but I haven’t verified the repository code or interfaces.
 
 1. Demo scope
 

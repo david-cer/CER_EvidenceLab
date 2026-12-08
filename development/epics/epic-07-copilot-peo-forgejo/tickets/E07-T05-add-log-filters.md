@@ -10,7 +10,7 @@ Add thread and date filters, and show a source filter once multiple sources exis
 
 ## Acceptance criteria
 
-Filtering gives the expected subset, preserves record and commit links, and exposes no additional records or counts to another user.
+Filtering gives the expected subset, preserves record and revision links, and exposes no additional records or counts to another user.
 
 ## Verification
 

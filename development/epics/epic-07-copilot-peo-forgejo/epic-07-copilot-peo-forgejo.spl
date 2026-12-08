@@ -4,7 +4,7 @@
 
 (meta plan
   (id "CER-EPIC-07")
-  (title "PoC B Copilot turn evidence in Forgejo")
+  (title "PoC B Copilot evidence log")
   (version "0.2.0")
   (status "draft")
   (spec "development/epics/epic-07-copilot-peo-forgejo/epic-07.contract.yaml"))
@@ -34,8 +34,8 @@
 
 (given task-write-turns-to-forgejo)
 (meta task-write-turns-to-forgejo
-  (description "E07-T03 Record Copilot turns in Forgejo")
-  (acceptance "The qualified action returns a verified Forgejo receipt and starts one Purview check per turn. Replay, write failure and linked parity outcomes are verified."))
+  (description "E07-T03 Record Copilot turns in the evidence log")
+  (acceptance "The qualified action returns a verified log revision and starts one Purview check per turn. Replay, write failure and linked parity outcomes are verified."))
 (normally r-ready-write-turns-to-forgejo
   (and task-write-turns-to-forgejo completed-qualify-copilot-source completed-seal-turn-peos)
   ready-write-turns-to-forgejo)
@@ -57,7 +57,7 @@
 (given task-finalise)
 (meta task-finalise
   (description "E07-T99 Run and verify the PoC B demo")
-  (acceptance "An independent reviewer traces four turns across two threads, their Purview check outcomes and the source file label from the read view and verified Forgejo clone."))
+  (acceptance "An independent reviewer traces four turns across two threads, their Purview check outcomes and the source file label from the read view and verified export."))
 (normally r-ready-finalise
   (and task-finalise completed-build-entra-reader)
   ready-finalise)

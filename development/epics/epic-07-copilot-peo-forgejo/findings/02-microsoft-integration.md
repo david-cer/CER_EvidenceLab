@@ -12,7 +12,7 @@
 
 ## Decisions to test first
 
-The chosen action must run once for each supported turn, supply an ID that survives a retry, identify the authenticated user, and let the topic display the saved reply. Capture consent, network reachability, licensing and connector restrictions belong to the tenant preflight. A cloud action needs approved HTTPS access to the backend. Keep the Forgejo instance private behind it.
+The chosen action must run once for each supported turn, supply an ID that survives a retry, identify the authenticated user, and let the topic display the saved reply. Capture consent, network reachability, licensing and connector restrictions belong to the tenant preflight. A cloud action needs approved HTTPS access to the backend. Keep the evidence log private behind it.
 
 If the chosen connector is unavailable, record the constraint and rehearse the write/read path with labelled fixtures in the existing dev harness. Acceptance of the Copilot demo requires live turns from the chosen Copilot channel.
 
@@ -20,4 +20,4 @@ If the chosen connector is unavailable, record the constraint and rehearse the w
 
 Use a narrow Audit portal search for `CopilotInteraction` by test user and UTC time window, then filter by the configured `AppIdentity`. An authorised audit reviewer can supply the approved fields from the result. E07-T01 checks the actual shared `Messages[].ID` and message role, and records observed availability. Time and actor narrow the search. A unique shared ID is the basis for a verified link. When only the prompt ID is shared, record prompt-level parity and leave response parity unverified. [Audit fields](https://learn.microsoft.com/en-us/purview/audit-copilot) · [Audit search and permissions](https://learn.microsoft.com/en-us/purview/audit-search)
 
-Microsoft gives no guaranteed audit search latency. The write commits the check request and returns the Forgejo receipt. The check consumes approved audit data later and appends its outcome. Use an approved export for the first demo or a read-only Graph Audit Search integration once tenant access and event coverage are confirmed. [Audit availability](https://learn.microsoft.com/en-us/purview/audit-search) · [Graph Audit Search API](https://learn.microsoft.com/en-us/graph/api/security-auditcoreroot-post-auditlogqueries?view=graph-rest-1.0)
+Microsoft gives no guaranteed audit search latency. The write saves the check request and returns the log revision. The check consumes approved audit data later and appends its outcome. Use an approved export for the first demo or a read-only Graph Audit Search integration once tenant access and event coverage are confirmed. [Audit availability](https://learn.microsoft.com/en-us/purview/audit-search) · [Graph Audit Search API](https://learn.microsoft.com/en-us/graph/api/security-auditcoreroot-post-auditlogqueries?view=graph-rest-1.0)

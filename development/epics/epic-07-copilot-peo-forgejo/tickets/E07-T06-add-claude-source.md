@@ -2,7 +2,7 @@
 
 ## Summary
 
-**Role** engineer. **Stretch.** Reuse the committed turn profile and Entra read view from [E07-T03](E07-T03-write-turns-to-forgejo.md) and [E07-T04](E07-T04-build-entra-reader.md).
+**Role** engineer. **Stretch.** Reuse the turn profile and Entra read view from [E07-T03](E07-T03-write-turns-to-forgejo.md) and [E07-T04](E07-T04-build-entra-reader.md).
 
 ## Tasks
 
@@ -14,11 +14,11 @@ A live Claude chat turn and the Copilot turns appear together for the authorised
 
 ## Verification
 
-Open the authorised view and verify a fresh clone with records from both sources. Record the exact source route and what the integration observed.
+Open the authorised view and verify a fresh export with records from both sources. Record the exact source route and what the integration observed.
 
 ## Notes
 
-The prior Claude Actions pilot demonstrated evaluation and deployment capture. This ticket proves an authorised chat turn. [Claude Forgejo baseline](../../epic-01-daintree-agent-lifecycle/findings/07-claude-docker-forgejo-round-trip.md)
+The prior Claude Actions pilot demonstrated evaluation and deployment capture. This ticket proves an authorised chat turn. [Claude pilot baseline](../../epic-01-daintree-agent-lifecycle/findings/07-claude-docker-forgejo-round-trip.md)
 
 ## Result
 

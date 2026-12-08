@@ -6,9 +6,9 @@ claims:
     text: "Each supported live Copilot turn can be traced across threads to one committed, independently verifiable evidence object and an auditable Purview check."
     evidence_refs: [findings/01-source-spec-review.md, findings/02-microsoft-integration.md]
     defeaters:
-      - text: "The connector cannot bind the user, turn or returned reply, a repeat creates another evidence object, or a displayed receipt lacks a matching Forgejo commit."
+      - text: "The connector cannot bind the user, turn or returned reply, a repeat creates another evidence object, or a displayed receipt lacks a matching log revision."
         mitigating_ticket: E07-T03
-      - text: "A committed turn loses its parity request, audit latency delays the chat receipt, or a match is claimed without a shared message ID and compared fields."
+      - text: "A saved turn loses its parity request, audit latency delays the chat receipt, or a match is claimed without a shared message ID and compared fields."
         mitigating_ticket: E07-T03
     spl_defeater: d-capture-unproven
     tickets: [E07-T01, E07-T02, E07-T03, E07-T99]
