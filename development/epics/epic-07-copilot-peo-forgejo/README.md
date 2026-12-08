@@ -1,8 +1,10 @@
 # Epic 07 · PoC B · Copilot turn evidence in Forgejo
 
+This demo shows a person chatting in Copilot, with each supported turn saved as a verifiable evidence object in private Forgejo. An authorised reviewer can later see what was asked, what the agent returned and which document it used, all from one log across chat threads.
+
 **Status** Draft. Source review complete. Tenant capability and live capture remain to be checked.
 
-Use one custom Copilot Studio agent in the tenant's supported Teams or Microsoft 365 chat surface. Start with the signed-consent question and an approved synthetic test pack containing a labelled SharePoint document. The user types and receives a reply in the usual chat surface. Each supported completed turn produces one sealed evidence object (an `evidence/0` record) in private Forgejo. The reply includes an **Open evidence log** link when the write is confirmed. [Copilot proposal](../../../spec/Copilot.md)
+One custom Copilot Studio agent in Teams or Microsoft 365 answers a signed-consent question about an approved synthetic test pack with a labelled SharePoint document. Copilot shows **Open evidence log** when Forgejo confirms the write. [Copilot proposal](../../../spec/Copilot.md)
 
 ## Demo
 
