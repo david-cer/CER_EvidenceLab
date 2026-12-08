@@ -2,15 +2,15 @@
 
 ## First demo
 
-A person chats with a custom Copilot Studio agent. Each supported turn leaves a verifiable evidence object in a CER-owned versioned evidence log. An authorised reviewer can check what was asked, what the agent returned and which document it used from one log across chat threads.
+A person chats with a custom Copilot Studio agent. Each supported turn leaves a verifiable evidence object in a CER-owned versioned evidence log. An authorised reviewer can use one log across chat threads to check what was asked, what the agent returned, and which source document and sensitivity labels were recorded.
 
 Use a scripted signed-consent question and an approved synthetic test pack with a labelled SharePoint document. The backend returns a fixed, versioned demo reply. Check the displayed reply against the saved reply in the actual Copilot channel. Save approved prompt and reply references and their hashes so a reviewer can resolve the exact versions through the authorised view.
 
 - **Capture and access** A test HTTPS backend validates the Entra user and calling app. The owner and approved Entra reviewer group can open the log. Access is denied to other signed-in users.
 - **Write confirmation** Copilot shows **Open evidence log** after the saved revision is confirmed. A pending or failed write shows its status. Replaying the same turn retrieves the saved receipt when the write is confirmed.
-- **Source label** Microsoft Graph supplies the label assigned to the test document. Bind the observation to the document version the agent used. Show the label, version and observation time.
+- **Sensitivity labels in the log item** Seal the Microsoft Graph label observation inside the turn’s evidence object, bound to the exact SharePoint document version used. Record each assigned label’s ID, tenant and assignment method, plus the observation time. The authorised view shows the recorded labels with the source version and observation time, and distinguishes an empty result from an unverified read.
 - **Audit parity** Start a Purview check with each write. Once audit data is available, join on the shared Microsoft message ID, compare the agreed fields and append the outcome. If the message cannot be matched unambiguously, record the unverified outcome. The evidence log shows write and audit status separately.
-- **Independent verification** A reviewer retrieves a fresh export at a pinned revision and verifies it against a separately held signed checkpoint and public key.
+- **Independent verification** A reviewer retrieves a fresh export at a pinned revision, verifies it against a separately held signed checkpoint and public key, and checks the source document’s label observation in the exported turn object.
 
 Epic 07 owns the tenant and hosting checks, demo data boundary and acceptance tests. [Epic 07 implementation plan](../development/epics/epic-07-copilot-peo-forgejo/README.md)
 
